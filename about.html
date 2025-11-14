@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>About — Blossom Beauty</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem("username")) {
+      alert("Please log in to access this page.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <header class="site-header">
+    <div class="brand"><a href="index.html">🌸 Blossom Beauty Supplies</a></div>
+    <nav class="nav-inline">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <button class="btn btn-outline" id="logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>About Blossom Beauty</h1>
+
+    <section class="form-section">
+      <h2>Student & Project Info</h2>
+      <p><strong>Full name:</strong> Aafiyah Walker</p>
+      <p><strong>ID #:</strong> 2202260</p>
+      <p><strong>Email:</strong> <a href="mailto:AAFIYAHJWALKER@students.utech.edu.jm">AAFIYAHJWALKER@students.utech.edu.jm</a></p>
+      <p><strong>Module:</strong> Web Programming (CIT2011)</p>
+      <p><strong>Assignment:</strong> Individual Assignment #2</p>
+      <p><strong>Day/Time of Class:</strong> Friday / 12pm</p>
+    </section>
+
+    <section class="form-section pastel-band">
+      <h2>Business Overview</h2>
+      <p><strong>Business:</strong> Blossom Beauty Supplies — hair, makeup & skincare essentials.</p>
+      <p><strong>Slogan:</strong> "Blossom into beauty — gentle care, bold style."</p>
+      <p><strong>Mission:</strong> Provide quality, affordable beauty essentials that empower confidence and self-expression.</p>
+      <p><strong>Vision:</strong> To be Jamaica’s leading community-driven beauty hub known for quality, variety, and care.</p>
+    </section>
+  </main>
+
+  <script>
+    // Universal Logout Function
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoutBtn = document.getElementById("logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          if (confirm("Are you sure you want to log out?")) {
+            // Remove all login and cart info
+            localStorage.removeItem("username");
+            localStorage.removeItem("password");
+            localStorage.removeItem("cart");
+            alert("You have been logged out.");
+            window.location.href = "login.html";
+          }
+        });
+      }
+    });
+  </script>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year-about"></span> Blossom Beauty Supplies</p>
+  </footer>
+
+  <script>
+    document.getElementById("year-about").textContent = new Date().getFullYear();
+  </script>
+  <script src="main.js" defer></script>
+</body>
+</html>

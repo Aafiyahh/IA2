@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Blossom Beauty</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="index.html">🌸 Blossom Beauty Supplies</a></div>
+    <nav class="nav-inline"><a href="about.html">About</a><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></nav>
+  </header>
+
+  <main class="container form-wrap">
+    <section class="form-section panel colorful-panel">
+      <h2>Welcome back</h2>
+      <p class="small muted">Log in to access the shop and your cart.</p>
+      <p>Don’t have an account? <a href="register.html">Create one</a></p>
+
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Password">
+
+        <div class="form-actions">
+          <button class="btn btn-primary login-btn">Login</button>
+        </div>
+
+        <p id="error-message" style="
+          color: red;
+          font-weight: 600;
+          display: none;
+          margin-top: 0.8rem;
+          text-align: center;">
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Login button function
+    const loginBtn = document.querySelector('.login-btn');
+    const errorMsg = document.querySelector('#error-message');
+
+    if (loginBtn) {
+      loginBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const enteredUsername = document.querySelector('#username').value.trim();
+        const enteredPassword = document.querySelector('#password').value.trim();
+
+        // Retrieve saved credentials
+        const savedUsername = localStorage.getItem("username");
+        const savedPassword = localStorage.getItem("password");
+
+        // Validation checks
+        if (enteredUsername === "" || enteredPassword === "") {
+          errorMsg.textContent = "Please enter both username and password.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        if (enteredUsername === savedUsername && enteredPassword === savedPassword) {
+          alert("Welcome back, " + enteredUsername + "!");
+          window.location.href = "products.html"; // Redirect to products page
+        } else {
+          errorMsg.textContent = "Incorrect username or password. Please try again.";
+          errorMsg.style.display = "block";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

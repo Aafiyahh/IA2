@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shop — Blossom Beauty</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <script>
+    // Check if user is logged in
+    const loggedInUser = localStorage.getItem("username");
+
+    // If no user is found, send them to login page
+    if (!loggedInUser) {
+      alert("You must log in to access this page.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <header class="site-header">
+    <div class="brand"><a href="index.html">🌸 Blossom Beauty Supplies</a></div>
+    <nav class="nav-inline">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <button class="btn btn-outline" id="logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header colourful-header">
+      <h1>Shop — Hair • Makeup • Skin</h1>
+      <p class="muted">Browse by category. Add quantities and click "Add to cart".</p>
+    </section>
+  </main>
+
+  <main class="container">
+    <h2 class="colourful-header">Our Products</h2>
+
+    <!-- HAIR PRODUCTS -->
+    <section class="product-section">
+      <h3>Hair Care</h3>
+      <div class="grid">
+        <div class="card">
+          <img src="assets/shampoo.png" alt="Shampoo" class="product-image">
+          <h3>TreSemme Anti Breakage Shampoo</h3>
+          <p class="price">$2,500.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="TreSemme Anti Breakage Shampoo"
+                    data-price="$2,500.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/conditioner.jpg" alt="Conditioner" class="product-image">
+          <h3>TreSemme Moisture Rich Conditioner</h3>
+          <p class="price">$2,500.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="TreSemme Moisture Rich Conditioner"
+                    data-price="$2,500.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/hair-oil.jpg" alt="Hair Oil" class="product-image">
+          <h3>Doo Gro Mega Thick Growth Oil</h3>
+          <p class="price">$1,600.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="Doo Gro Mega Thick Growth Oil"
+                    data-price="$1,600.00">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAKEUP PRODUCTS -->
+    <section class="product-section">
+      <h3>Makeup</h3>
+      <div class="grid">
+        <div class="card">
+          <img src="assets/lipgloss.png" alt="Lipgloss" class="product-image">
+          <h3>Makeup Revolution Juicy Pout Lip Gloss</h3>
+          <p class="price">$1,200.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="Makeup Revolution Juicy Pout Lip Gloss"
+                    data-price="$1,200.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/concealer.jpg" alt="Concealer" class="product-image">
+          <h3>Concealer</h3>
+          <p class="price">$2,800.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="Concealer"
+                    data-price="$2,800.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/makeup-brush.jpg" alt="Makeup-brush" class="product-image">
+          <h3>Makeup-brush Set</h3>
+          <p class="price">$4,000.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="Makeup-brush Set"
+                    data-price="$4,000.00">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKINCARE PRODUCTS -->
+    <section class="product-section">
+      <h3>Skin Care</h3>
+      <div class="grid">
+        <div class="card">
+          <img src="assets/kojic-acid.jpg" alt="Kojic-acid" class="product-image">
+          <h3>Kojie San Skin Lightening Kojic Acid</h3>
+          <p class="price">$1,000.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="Kojie San Lightening Kojic Acid"
+                    data-price="$1,000.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/serum.jpg" alt="Serum" class="product-image">
+          <h3>Good Molecules Discoloration Serum</h3>
+          <p class="price">$2,800.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="Good Molecules Discoloration Serum"
+                    data-price="$2,800.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/moisturizer.jpg" alt="Moisturizer" class="product-image">
+          <h3>CeraVe Moisturizing Cream</h3>
+          <p class="price">$3,000.00</p>
+          <div class="buy-row">
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="btn btn-primary add-to-cart"
+                    data-name="CeraVe Moisturizing Cream"
+                    data-price="$3,000.00">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Unified cart system using 'cart' key for all pages
+
+    const cartKey = "cart";
+    const cartCountSpan = document.getElementById("cart-count");
+
+    // Retrieve or initialize
+    function getCart() {
+      return JSON.parse(localStorage.getItem(cartKey) || "{}");
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart") || "{}");
+        // Add up quantities only
+        const total = Object.values(cart).reduce((sum, item) => sum + (item.quantity || 0), 0);
+        const countSpan = document.getElementById("cart-count");
+        if (countSpan) countSpan.textContent = total;
+    }
+
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.getAttribute("data-name");
+        const price = parseFloat(button.getAttribute("data-price").replace(/[^\d.]/g, ""));
+        const qtyInput = button.parentElement.querySelector(".qty-input");
+        const quantity = parseInt(qtyInput.value);
+
+        // Retrieve current cart
+        const cart = getCart();
+
+        // Use product name as key
+        if (cart[name]) cart[name].quantity += quantity;
+        else cart[name] = { price, quantity };
+
+        saveCart(cart);
+        alert(`${quantity} × ${name} added to your cart!`);
+      });
+    });
+
+    updateCartCount();
+  </script>
+
+  <script>
+    // Universal Logout Function
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoutBtn = document.getElementById("logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          if (confirm("Are you sure you want to log out?")) {
+            // Remove all login and cart info
+            localStorage.removeItem("username");
+            localStorage.removeItem("password");
+            localStorage.removeItem("cart");
+            alert("You have been logged out.");
+            window.location.href = "login.html";
+          }
+        });
+      }
+    });
+  </script>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year-products"></span> Blossom Beauty Supplies</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script>document.getElementById('year-products').textContent = new Date().getFullYear();</script>
+</body>
+</html>

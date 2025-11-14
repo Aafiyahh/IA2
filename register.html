@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — Blossom Beauty</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="index.html">🌸 Blossom Beauty Supplies</a></div>
+    <nav class="nav-inline"><a href="about.html">About</a><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></nav>
+  </header>
+
+  <main class="container form-wrap">
+    <section class="form-section panel colorful-panel">
+      <h2>Create an account</h2>
+      <p>Already have an account? <a href="login.html">Log in</a></p>
+      <p class="small muted">Join us — it's quick and free.</p>
+
+      <form id="register-form" autocomplete="on">
+        <label for="fullname">Full name</label>
+        <input id="fullname" name="fullname" required />
+
+        <label for="reg-email">Email</label>
+        <input id="reg-email" name="email" type="email" required />
+
+        <label for="reg-username">Username</label>
+        <input id="reg-username" name="username" required />
+
+        <label for="reg-password">Password (min 6)</label>
+        <input id="reg-password" name="password" type="password" minlength="6" required />
+
+        <div class="form-actions">
+          <button class="btn btn-primary register-btn">Register</button>
+          <a class="btn btn-outline" href="login.html">Already have an account? Log in</a>
+        </div>
+
+        <div id="register-message" class="message" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Register button function
+    const registerBtn = document.querySelector('.register-btn');
+
+    if (registerBtn) {
+      registerBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const username = document.querySelector('#reg-username').value.trim();
+        const password = document.querySelector('#reg-password').value.trim();
+
+        if (username === "" || password === "") {
+          alert("Please fill in all fields.");
+          return;
+        }
+
+        // Save credentials to localStorage
+        localStorage.setItem("username", username);
+        localStorage.setItem("password", password);
+
+        alert("Account created successfully! Please log in.");
+        window.location.href = "login.html"; // go to login page
+      });
+    }
+  </script>
+</body>
+</html>

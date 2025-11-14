@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Invoice — Blossom Beauty</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .invoice { background:#fff; padding:1rem; border-radius:12px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    @media print { .no-print { display:none } }
+  </style>
+</head>
+<body>
+  <script>
+    // Check if user is logged in
+    const loggedInUser = localStorage.getItem("username");
+
+    // If no user is found, send them to login page
+    if (!loggedInUser) {
+      alert("You must log in to access this page.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <main class="container">
+    <section id="invoice-area" class="invoice"></section>
+    <div style="margin-top:1rem;">
+      <button id="print-btn" class="btn btn-primary no-print">Print Invoice</button>
+      <a href="index.html"><button class="btn btn-outline no-print">Home</button></a>
+    </div>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

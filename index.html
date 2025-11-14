@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blossom Beauty — Welcome</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <script> 
+ // Require login 
+ const loggedInUser = localStorage.getItem("username"); 
+ if (!loggedInUser) { 
+   alert("You must log in to view your cart."); 
+   window.location.href = "login.html"; 
+   } 
+ </script>
+
+  <header class="site-header landing-header">
+    <div class="brand">
+      <a href="index.html" aria-label="Blossom Beauty Home">
+        <span class="logo">🌸 Blossom</span> Beauty Supplies
+      </a>
+    </div>
+    <nav class="nav-inline">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>    
+  </header>
+
+  <main class="landing-main">
+    <section class="hero pastel-hero">
+      <h1>Blossom into beauty</h1>
+      <p class="tagline">Curated hair, makeup & skincare — gentle pastels with vibrant accents.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="login.html">Shop Now</a>
+        <a class="btn btn-outline" href="about.html">About</a>
+      </div>
+    </section>
+
+    <section class="features container">
+      <article class="feature-card">
+        <div class="feature-emoji">💇‍♀️</div>
+        <h3>Hair</h3>
+        <p>Oils, serums, edge control, treatments for all hair types.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-emoji">💄</div>
+        <h3>Makeup</h3>
+        <p>Long-lasting lipsticks, foundations, and beauty tools.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-emoji">🧴</div>
+        <h3>Skincare</h3>
+        <p>Gentle cleansers, moisturizers, and serums for glow and care.</p>
+      </article>
+    </section>
+    
+    <section class="why-blossom">
+     <div class="container">
+      <h2 class="section-title">Why Blossom</h2>
+      <div class="why-content">
+       <div class="why-text">
+        <p>
+          At <strong>Blossom</strong>, we believe beauty is about growth, confidence, and self-expression.
+          Just like a flower blooming into its full potential, every person deserves the chance to feel radiant
+          in their own skin. Our mission is to provide high-quality <strong>hair, makeup, and skincare products</strong>
+          that help you look and feel your best every day.
+        </p>
+        <p>
+          The name <em>“Blossom”</em> represents <strong>transformation, care, and confidence</strong> —
+          values that guide everything we do. From vibrant shades to gentle essentials,
+          Blossom is here to help your natural beauty flourish.
+        </p>
+       </div>
+      <div class="why-image">
+        🌸
+      </div>
+      </div>
+     </div>
+    </section>
+  </main>
+
+  <script>
+    const loggedInUser = localStorage.getItem("username");
+    const protectedLinks = document.querySelectorAll('.nav-inline a');
+
+    protectedLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === "about.html" || href === "cart.html") {
+        link.addEventListener('click', (e) => {
+          if (!loggedInUser) {
+            e.preventDefault();
+            alert("Please log in first to access this page.");
+            window.location.href = "login.html";
+          }
+        });
+      }
+    });
+  </script>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year-landing"></span> Blossom Beauty Supplies — All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year-landing').textContent = new Date().getFullYear();
+  </script>
+
+  <script src="main.js" defer></script> 
+</body>
+</html>
